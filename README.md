@@ -3,6 +3,8 @@
 Personal portfolio of **Vaishnavi Hiremath**, an Electronics & Communication graduate working on
 embedded systems: firmware, communication protocols, PCB design and board bring-up.
 
+**Live site:** https://vaishnaviuh.github.io/portfolio-website/
+
 It is a static, single-page site with no build step: plain HTML, CSS and JavaScript.
 
 ## Tech stack
@@ -55,7 +57,11 @@ python -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Deploy on Vercel
+## Deploy
+The live site is hosted on **GitHub Pages** (Settings → Pages → branch `main`, folder `/`).
+Every push to `main` republishes it within about a minute.
+
+### Or deploy on Vercel
 1. Push this repo to GitHub.
 2. On [vercel.com](https://vercel.com), choose **Add New… → Project** and import the repo.
 3. Set **Framework Preset** to **Other**. Leave the build command and output directory empty.
@@ -75,7 +81,7 @@ The site also works as-is on Netlify or GitHub Pages.
 | Résumé | Replace `assets/Vaishnavi_Hiremath_Resume.pdf` (keep the same file name) |
 | Morph shapes | `dronePts`, `chipPts` and `vhPts` in `js/main.js`; `targetsForProgress()` sets when each appears |
 
-**After editing `css/styles.css` or `js/main.js`**, bump the `?v=4` number on their links in `index.html`
+**After editing `css/styles.css` or `js/main.js`**, bump the `?v=` number on their links in `index.html`
 so visitors' browsers load the new version instead of a cached one.
 
 ## Contact
