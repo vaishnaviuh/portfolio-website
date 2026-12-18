@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Vaishnavi Hiremath — Embedded Systems Engineer</title>
-  <meta name="description" content="Vaishnavi Hiremath — Electronics & Communication graduate building embedded hardware: firmware, PCB design and board bring-up." />
+  <title>Vaishnavi Hiremath — Hardware Engineer</title>
+  <meta name="description" content="Vaishnavi Hiremath — hardware engineer in defence R&amp;D: multi-layer PCB design in KiCad, board bring-up, hardware debugging and embedded systems." />
   <meta name="theme-color" content="#0a0a0a" />
-  <meta property="og:title" content="Vaishnavi Hiremath — Embedded Systems Engineer" />
-  <meta property="og:description" content="Firmware, communication protocols, PCB design and hardware bring-up." />
+  <meta property="og:title" content="Vaishnavi Hiremath — Hardware Engineer" />
+  <meta property="og:description" content="PCB design, board bring-up and embedded systems." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vaishnaviuh.github.io/portfolio-website/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23e0874f'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23e0874f' stroke-width='3' opacity='.6'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e0874f' stroke-width='3' opacity='.3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -80,7 +80,7 @@
       <div class="pcb" aria-hidden="true"><svg id="pcb" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg></div>
       <div class="hero__inner">
         <div class="hero__top">
-          <p class="eyebrow mono" data-hero><span class="copper">●</span> Embedded Systems · ECE Graduate</p>
+          <p class="eyebrow mono" data-hero><span class="copper">●</span> Hardware Engineer · PCB &amp; Bring-Up</p>
           <p class="hero__hint mono" data-hero>Portfolio — 2026</p>
         </div>
 
@@ -90,8 +90,8 @@
 
         <div class="hero__foot">
           <p class="hero__lede" data-hero>
-            Electronics graduate who loves building <em class="serif">embedded hardware</em>:
-            writing firmware, designing PCBs and making boards work.
+            Hardware engineer in defence R&amp;D, building <em class="serif">sensor-array hardware</em>:
+            designing multi-layer PCBs, bringing boards up and debugging them on the bench.
           </p>
           <div class="hero__cta" data-hero>
             <a href="#work" class="btn btn--solid magnetic" data-cursor="View"><span>Selected work</span></a>
@@ -112,21 +112,21 @@
       </div>
 
       <p class="about__statement" data-words>
-        I'm an Electronics &amp; Communication graduate who enjoys building embedded hardware.
-        I learn by making things work: writing firmware in C, designing PCBs in KiCad
-        and debugging boards on the bench until they finally behave.
+        I'm an Electronics &amp; Communication engineer working on sensor-array hardware in defence R&amp;D.
+        I design multi-layer PCBs in KiCad, assemble and bring up the boards, and debug them
+        with a scope and logic analyzer until they finally behave.
       </p>
 
       <div class="about__grid">
         <p class="about__side" data-reveal>
-          I like the moment a new board says its first words over UART. I'm still early in my
-          journey, and I'm most curious about where <strong>analog meets digital</strong>:
-          sensors, signal conditioning and the firmware that ties it all together.
+          My background is in <strong>array signal processing</strong> and antenna design, and I like
+          the moment a new board says its first words over UART. Right now I'm building my core
+          skills in <strong>embedded C, RF and radar</strong>.
         </p>
         <dl class="facts">
           <div class="fact" data-reveal><dt class="mono">Currently</dt><dd>R&amp;D Intern, SSS Defence</dd></div>
           <div class="fact" data-reveal><dt class="mono">Studied</dt><dd>B.E. ECE, KLE Tech · 2026</dd></div>
-          <div class="fact" data-reveal><dt class="mono">Focus</dt><dd>Firmware &amp; PCB design</dd></div>
+          <div class="fact" data-reveal><dt class="mono">Focus</dt><dd>PCB design &amp; board bring-up</dd></div>
           <div class="fact" data-reveal><dt class="mono">Based in</dt><dd>Dharwad / Bengaluru</dd></div>
         </dl>
       </div>
@@ -143,16 +143,20 @@
         <header class="job__head">
           <div>
             <p class="mono job__when" data-reveal>Sep 2025 — Present</p>
-            <h2 class="job__role" data-reveal>DeepTech R&amp;D Intern</h2>
+            <h2 class="job__role" data-reveal>R&amp;D Intern</h2>
             <p class="job__org" data-reveal>SSS Defence <span class="muted">· Bengaluru, on-site</span></p>
           </div>
-          <p class="job__focus mono" data-reveal>Acoustic drone-detection R&amp;D<br /><span class="muted">Project details under NDA</span></p>
+          <p class="job__focus mono" data-reveal>DeepTech R&amp;D<br /><span class="muted">Acoustic counter-UAS</span></p>
         </header>
 
         <ol class="job__list">
-          <li data-reveal><span class="mono">01</span><p>Writing and debugging <strong>embedded C firmware</strong>: bringing up peripherals such as GPIO, timers, interrupts and serial interfaces on microcontrollers and embedded Linux boards.</p></li>
-          <li data-reveal><span class="mono">02</span><p>Designing <strong>PCBs in KiCad</strong>, from schematic to layout to fabrication files, and assembling and soldering prototypes by hand.</p></li>
-          <li data-reveal><span class="mono">03</span><p>Testing and debugging boards with an <strong>oscilloscope, logic analyzer and multimeter</strong>, while working alongside hardware and test teams.</p></li>
+          <li data-reveal><span class="mono">01</span><p>Recruited into the acoustic counter-UAS program on the strength of my final-year sound source localization project, to take that array and DOA work into a <strong>fielded prototype</strong>. I own the acoustic sensing hardware, from array build through measurement.</p></li>
+          <li data-reveal><span class="mono">02</span><p>Brought up a <strong>multi-channel sensor array</strong> on an ESP32 prototype, integrating the capture chain over I²S and validating the signal path from sensor to firmware.</p></li>
+          <li data-reveal><span class="mono">03</span><p>Integrated and tested <strong>microcontroller firmware</strong> on prototype hardware (GPIO, timers, interrupts, DMA) for reliable real-time sampling.</p></li>
+          <li data-reveal><span class="mono">04</span><p>Designed <strong>multi-layer signal-processing PCBs in KiCad</strong>, from schematic to fabrication-ready Gerbers: layout, routing and DRC.</p></li>
+          <li data-reveal><span class="mono">05</span><p>Debugged prototype boards to component level with an <strong>oscilloscope, logic analyzer and DMM</strong>, and characterised candidate sensors for SNR and frequency response to support component selection.</p></li>
+          <li data-reveal><span class="mono">06</span><p>Built <strong>two complete prototype iterations</strong> end to end (soldering, assembly, firmware bring-up, signal-chain validation) alongside hardware, FPGA and test teams, and helped validate array signal-processing algorithms on prototype data.</p></li>
+          <li data-reveal><span class="mono">07</span><p>Contributing to the PCB design of an <strong>FPGA-based board</strong> (in progress).</p></li>
         </ol>
       </article>
     </section>
@@ -190,66 +194,67 @@
           </div>
         </li>
 
-        <li class="project" data-art="pulse">
+        <li class="project" data-art="radar">
           <button class="project__row" aria-expanded="false" data-cursor="Open">
             <span class="mono project__num">02</span>
-            <span class="project__title">Smart Health Monitoring System</span>
-            <span class="mono project__tag">IoT · Low-power</span>
-            <span class="mono project__status">Wearable</span>
+            <span class="project__title">FMCW Radar Signal Processing</span>
+            <span class="mono project__tag">Radar · DSP</span>
+            <span class="mono project__status">Ongoing</span>
             <span class="project__icon" aria-hidden="true"></span>
           </button>
           <div class="project__panel">
             <div class="project__body">
               <div class="project__art"></div>
               <div class="project__text">
-                <p class="mono project__stack">ESP32 · MAX30102 · DHT11 · I²C · MQTT · Wi-Fi</p>
+                <p class="mono project__stack">Python · C · 24 GHz FMCW · Range-Doppler · CFAR</p>
                 <ul>
-                  <li>Wearable that tracks SpO₂, heart rate and temperature, publishing telemetry over MQTT.</li>
-                  <li>Interrupt-driven sampling and deep-sleep modes cut average power draw.</li>
+                  <li>Simulating a 24 GHz FMCW radar in Python: range and Doppler processing and CFAR detection, validated against hand calculations.</li>
+                  <li>Implementing the same processing chain in C and verifying it against the Python model.</li>
                 </ul>
               </div>
             </div>
           </div>
         </li>
 
-        <li class="project" data-art="hand">
+        <li class="project" data-art="board">
           <button class="project__row" aria-expanded="false" data-cursor="Open">
             <span class="mono project__num">03</span>
-            <span class="project__title">Sign-Language Recognition</span>
-            <span class="mono project__tag">Vision · ML</span>
-            <span class="mono project__status">&gt;90% acc.</span>
+            <span class="project__title">12–24 V to 5 V / 3 A USB Charger Boards</span>
+            <span class="mono project__tag">PCB · Power</span>
+            <span class="mono project__status">Pre-fab review</span>
             <span class="project__icon" aria-hidden="true"></span>
           </button>
           <div class="project__panel">
             <div class="project__body">
               <div class="project__art"></div>
               <div class="project__text">
-                <p class="mono project__stack">Python · OpenCV · MediaPipe · TensorFlow</p>
+                <p class="mono project__stack">KiCad · 4-layer · TI LMR33630 · USB-A &amp; USB-C · BC1.2</p>
                 <ul>
-                  <li>Real-time gesture-to-text built on MediaPipe hand landmarks.</li>
-                  <li>Over 90% accuracy on a 26-sign ASL dataset, with inference under 200 ms from end to end.</li>
+                  <li>Two 4-layer boards (USB-A and USB-C) built around a TI LMR33630 synchronous buck, with full input protection: PPTC, thermal cutoff, reverse-polarity and TVS/ESD.</li>
+                  <li>BC1.2 and Type-C 3 A advertisement on the charging port.</li>
+                  <li>Pre-fab review (ERC, DRC, IR-drop against IPC-2221) caught an under-sized VBUS trace and an invalid CC pull-up before fabrication. BOM, pick-and-place and Gerber outputs generated.</li>
                 </ul>
               </div>
             </div>
           </div>
         </li>
 
-        <li class="project" data-art="pixels">
+        <li class="project" data-art="pins">
           <button class="project__row" aria-expanded="false" data-cursor="Open">
             <span class="mono project__num">04</span>
-            <span class="project__title">Graphical LCD Driver on 8051</span>
-            <span class="mono project__tag">Bare metal</span>
-            <span class="mono project__status">Embedded C</span>
+            <span class="project__title">FRC Ribbon-Cable Pinout Tester</span>
+            <span class="mono project__tag">Test · Firmware</span>
+            <span class="mono project__status">Breadboard</span>
             <span class="project__icon" aria-hidden="true"></span>
           </button>
           <div class="project__panel">
             <div class="project__body">
               <div class="project__art"></div>
               <div class="project__text">
-                <p class="mono project__stack">8051 · Embedded C · GLCD 128×64 · Keil µVision</p>
+                <p class="mono project__stack">2×5 IDC · GPIO · Serial · <a href="https://github.com/vaishnaviuh" target="_blank" rel="noopener">GitHub ↗</a></p>
                 <ul>
-                  <li>Wrote low-level Embedded C drivers for pixel-level control of a 128×64 graphical LCD over a parallel interface.</li>
-                  <li>Stable image and text rendering on a bare-metal 8-bit microcontroller.</li>
+                  <li>Drives one pin at a time (the others high-Z) against 10 pulled-down sense lines to report opens, shorts and miswires on 2×5 IDC cables.</li>
+                  <li>The expected pinout (crossed, fan-out or open) is set over serial, so there's no need to reflash.</li>
                 </ul>
               </div>
             </div>
@@ -279,14 +284,14 @@
             <tr><th>Pin</th><th>Name</th><th>Description</th></tr>
           </thead>
           <tbody>
-            <tr data-pin="0"><td class="mono">01</td><td>Languages</td><td>C, Embedded C, Python, MATLAB, VHDL &amp; Verilog (basics)</td></tr>
-            <tr data-pin="1"><td class="mono">02</td><td>Protocols</td><td>UART, SPI, I²C, I²S, GPIO, MQTT, Wi-Fi, Ethernet / TCP-IP</td></tr>
-            <tr data-pin="2"><td class="mono">03</td><td>Peripherals</td><td>ADC, timers, interrupts, PWM, deep-sleep / low-power modes</td></tr>
-            <tr data-pin="3"><td class="mono">04</td><td>Electronics</td><td>Analog &amp; digital fundamentals, op-amps, signal conditioning, power rails, schematic &amp; datasheet interpretation</td></tr>
-            <tr data-pin="4"><td class="mono">05</td><td>Platforms</td><td>ESP32, Raspberry Pi 4 (embedded Linux), Arduino / AVR, 8051, Bharat Pi, FPGA</td></tr>
-            <tr data-pin="5"><td class="mono">06</td><td>Hardware</td><td>KiCad (schematic, PCB layout, Gerber), PCB assembly, soldering, board bring-up, component-level debugging</td></tr>
-            <tr data-pin="6"><td class="mono">07</td><td>Test</td><td>Oscilloscope, digital multimeter, logic analyzer, bench power supply</td></tr>
-            <tr data-pin="7"><td class="mono">08</td><td>Tools</td><td>Keil µVision, Lattice Diamond / Radiant, Git, Linux (CLI, SSH, networking)</td></tr>
+            <tr data-pin="0"><td class="mono">01</td><td>Hardware</td><td>KiCad (schematic, multi-layer layout, DRC, Gerber), PCB assembly &amp; soldering, board bring-up</td></tr>
+            <tr data-pin="1"><td class="mono">02</td><td>Electronics</td><td>Analog &amp; digital fundamentals, op-amps, signal conditioning, DC-DC buck design, input protection, datasheet interpretation</td></tr>
+            <tr data-pin="2"><td class="mono">03</td><td>Interfaces</td><td>UART, SPI, I²C, I²S, USB Type-C / BC1.2 (hardware-level bring-up and bus debugging); TCP/IP and Ethernet fundamentals</td></tr>
+            <tr data-pin="3"><td class="mono">04</td><td>Platforms</td><td>ESP32, STM32, Raspberry Pi, Arduino, 8051, Bharat Pi</td></tr>
+            <tr data-pin="4"><td class="mono">05</td><td>Programming</td><td>C, Python, MATLAB (beginner, actively learning); VHDL &amp; Verilog (academic basics)</td></tr>
+            <tr data-pin="5"><td class="mono">06</td><td>RF</td><td>Antenna design fundamentals, RF and radar fundamentals</td></tr>
+            <tr data-pin="6"><td class="mono">07</td><td>Test</td><td>Oscilloscope, logic analyzer, digital multimeter</td></tr>
+            <tr data-pin="7"><td class="mono">08</td><td>Tools</td><td>Keil µVision, Lattice Radiant, Git, Linux CLI</td></tr>
           </tbody>
         </table>
       </div>
@@ -312,11 +317,12 @@
         </div>
         <ul class="edu__list">
           <li data-reveal><span>Pre-University (XII), Science</span><span class="muted">Prism PU College, Dharwad</span><b class="mono">92%</b></li>
-          <li data-reveal><span>SSLC</span><span class="muted">KLE School, Dharwad</span><b class="mono">89%</b></li>
+          <li data-reveal><span>SSLC (X)</span><span class="muted">KLE School, Dharwad</span><b class="mono">89%</b></li>
           <li data-reveal><span>Samsung Innovation Campus</span><span class="muted">IoT &amp; AI/ML</span><b class="mono">Cert.</b></li>
           <li data-reveal><span>RVCE</span><span class="muted">Advanced Antenna Design</span><b class="mono">Cert.</b></li>
           <li data-reveal><span>IEEE MTT-S Student Chapter</span><span class="muted">Secretary</span><b class="mono">Lead</b></li>
           <li data-reveal><span>Student Volunteer Coordinator</span><span class="muted">2025 – 26</span><b class="mono">Lead</b></li>
+          <li data-reveal><span>Class Representative</span><span class="muted">2022 – 24</span><b class="mono">Lead</b></li>
         </ul>
       </div>
     </section>
@@ -361,6 +367,6 @@
   <script src="js/lib/gsap.min.js"></script>
   <script src="js/lib/ScrollTrigger.min.js"></script>
   <script src="js/lib/lenis.min.js"></script>
-  <script src="js/main.js?v=9"></script>
+  <script src="js/main.js?v=10"></script>
 </body>
 </html>

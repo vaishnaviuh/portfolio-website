@@ -176,51 +176,75 @@
         <text class="art-text" x="14" y="226">AZ 042°  EL 18°</text>
       </svg>`;
     },
-    pulse() {
-      let grid = '';
-      for (let x = 0; x <= 320; x += 20) grid += `<path d="M${x} 0 V240" stroke="#ecebe6" stroke-opacity=".05"/>`;
-      for (let y = 0; y <= 240; y += 20) grid += `<path d="M0 ${y} H320" stroke="#ecebe6" stroke-opacity=".05"/>`;
-      return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
-        ${grid}
-        <path class="art-stroke" d="M0 130 H60 l8 -6 l8 6 H100 l6 10 l10 -70 l10 80 l6 -20 H150 l14 -12 l14 12 H220 l6 10 l10 -70 l10 80 l6 -20 H270 l14 -12 l14 12 H320"/>
-        <path class="art-copper ecg" stroke-width="2" d="M0 130 H60 l8 -6 l8 6 H100 l6 10 l10 -70 l10 80 l6 -20 H150 l14 -12 l14 12 H220 l6 10 l10 -70 l10 80 l6 -20 H270 l14 -12 l14 12 H320"/>
-        <text class="art-text" x="14" y="24">PPG · MAX30102 · I²C 0x57</text>
-        <text class="art-text" x="14" y="226">MQTT ↑ SpO₂ · HR · TEMP</text>
-      </svg>`;
-    },
-    hand() {
-      const P = [[160, 215], [125, 195], [100, 170], [85, 148], [72, 128], [130, 140], [123, 105], [119, 82], [116, 60], [155, 135], [154, 96], [153, 70], [152, 46], [180, 140], [184, 104], [187, 80], [189, 60], [202, 152], [211, 125], [217, 107], [222, 90]];
-      const E = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
-      const lines = E.map(([a, b]) => `<path class="art-stroke" stroke-opacity=".6" d="M${P[a][0]} ${P[a][1]} L${P[b][0]} ${P[b][1]}"/>`).join('');
-      const dots = P.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${[4, 8, 12, 16, 20].includes(i) ? 4 : 3}" fill="${[4, 8, 12, 16, 20].includes(i) ? '#e0874f' : '#ecebe6'}"/>`).join('');
-      return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
-        <rect x="60" y="34" width="176" height="194" fill="none" stroke="#e0874f" stroke-dasharray="4 4" stroke-opacity=".7"/>
-        ${lines}${dots}
-        <text class="art-text" x="14" y="24">MEDIAPIPE · 21 LANDMARKS</text>
-        <text class="art-text" x="244" y="46">CONF .94</text>
-        <text class="art-text" x="14" y="232">&lt; 200 MS END TO END</text>
-      </svg>`;
-    },
-    pixels() {
-      const font = { H: ['101', '101', '111', '101', '101'], E: ['111', '100', '110', '100', '111'], L: ['100', '100', '100', '100', '111'], O: ['111', '101', '101', '101', '111'], '!': ['1', '1', '1', '0', '1'] };
-      const on = new Set();
-      let col = 6;
-      'HELLO!'.split('').forEach((ch) => {
-        const g = font[ch];
-        g.forEach((row, r) => row.split('').forEach((b, c) => { if (b === '1') on.add(`${col + c},${r + 2}`); }));
-        col += g[0].length + 1;
-      });
-      for (let c = 0; c < 32; c++) on.add(`${c},${11 + Math.round(2.4 * Math.sin((c / 32) * Math.PI * 3))}`);
+    radar() {
+      // FMCW: sawtooth chirps on top, a range-Doppler map with one CFAR hit below
+      let chirp = 'M14 92';
+      for (let i = 0; i < 4; i++) { const x = 14 + i * 72; chirp += ` L${x + 66} 40 L${x + 66} 92 L${x + 72} 92`; }
       let cells = '';
-      for (let r = 0; r < 16; r++) for (let c = 0; c < 32; c++) {
-        const lit = on.has(`${c},${r}`);
-        cells += `<rect x="${32 + c * 8}" y="${48 + r * 8}" width="7" height="7" fill="${lit ? '#e0874f' : '#ecebe6'}" fill-opacity="${lit ? 1 : 0.06}"/>`;
+      const tx = 19, ty = 4;
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 36; c++) {
+        const d = Math.hypot((c - tx) / 2.2, r - ty);
+        const v = Math.exp(-d * d / 2.5) + 0.12 * (0.5 + 0.5 * Math.sin(c * 1.7 + r * 2.3));
+        const hit = c === tx && r === ty;
+        cells += `<rect x="${16 + c * 8}" y="${118 + r * 8}" width="7" height="7" fill="${hit || v > 0.6 ? '#e0874f' : '#ecebe6'}" fill-opacity="${hit ? 1 : Math.min(0.85, 0.05 + v * 0.7).toFixed(2)}"/>`;
       }
       return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
-        <rect x="26" y="42" width="268" height="140" fill="none" stroke="#ecebe6" stroke-opacity=".25"/>
+        <path class="art-stroke" d="M14 96 H306"/>
+        <path class="art-copper" d="${chirp}"/>
         ${cells}
-        <text class="art-text" x="14" y="24">GLCD 128×64 · PARALLEL BUS</text>
-        <text class="art-text" x="14" y="222">8051 · EMBEDDED C · KEIL</text>
+        <rect class="art-copper twinkle" x="${16 + tx * 8 - 4}" y="${118 + ty * 8 - 4}" width="15" height="15"/>
+        <text class="art-text" x="14" y="24">24 GHz FMCW · CHIRP</text>
+        <text class="art-text" x="14" y="112">RANGE × DOPPLER</text>
+        <text class="art-text" x="14" y="226">CFAR HIT · R 12.4 m · v −1.8 m/s</text>
+      </svg>`;
+    },
+    board() {
+      // a small 4-layer power board: input, buck IC, inductor, USB port
+      let vias = '';
+      [[70, 66], [82, 66], [70, 168], [82, 168], [226, 70], [238, 70], [226, 164], [238, 164], [150, 176], [162, 176]].forEach(([x, y]) => { vias += `<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="#ecebe6" stroke-opacity=".45"/>`; });
+      let pins = '';
+      for (let i = 0; i < 4; i++) { pins += `<rect x="${128 + i * 8}" y="96" width="4" height="6" fill="#ecebe6" fill-opacity=".5"/><rect x="${128 + i * 8}" y="134" width="4" height="6" fill="#ecebe6" fill-opacity=".5"/>`; }
+      return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="44" width="240" height="148" rx="8" fill="none" stroke="#ecebe6" stroke-opacity=".3"/>
+        <rect x="54" y="98" width="26" height="40" fill="none" stroke="#ecebe6" stroke-opacity=".5"/>
+        <path class="art-copper" stroke-width="5" stroke-linecap="round" d="M80 118 H122"/>
+        <rect x="122" y="102" width="34" height="32" rx="2" fill="#ecebe6" fill-opacity=".12" stroke="#ecebe6" stroke-opacity=".6"/>
+        ${pins}
+        <path class="art-copper" stroke-width="5" stroke-linecap="round" d="M156 118 H184"/>
+        <rect x="184" y="100" width="36" height="36" rx="4" fill="none" stroke="#ecebe6" stroke-opacity=".6"/>
+        <circle cx="202" cy="118" r="10" fill="none" stroke="#ecebe6" stroke-opacity=".35"/>
+        <path class="art-copper ecg" style="stroke-dasharray:8 6;stroke-dashoffset:700" stroke-width="6" d="M220 118 H252"/>
+        <rect x="252" y="104" width="28" height="28" rx="3" fill="none" stroke="#e0874f"/>
+        ${vias}
+        <text class="art-text" x="14" y="24">4-LAYER · LMR33630 BUCK</text>
+        <text class="art-text" x="56" y="154">12–24 V</text>
+        <text class="art-text" x="124" y="154">U1</text>
+        <text class="art-text" x="194" y="154">L1</text>
+        <text class="art-text" x="248" y="154">USB-C</text>
+        <text class="art-text" x="14" y="226">5 V / 3 A · VBUS WIDENED IN REVIEW</text>
+      </svg>`;
+    },
+    pins() {
+      // 2×5 IDC header: one pin driven, sense lines checked against the expected map
+      const state = ['ok', 'drv', 'ok', 'ok', 'ok', 'short', 'ok', 'ok', 'open', 'ok'];
+      let out = '';
+      state.forEach((st, i) => {
+        const x = 110 + (i >> 1) * 26, y = 82 + (1 - (i & 1)) * 26;
+        const fill = st === 'drv' ? '#e0874f' : '#ecebe6';
+        const op = st === 'drv' ? 1 : st === 'ok' ? 0.5 : 0.12;
+        out += `<rect x="${x}" y="${y}" width="16" height="16" rx="2" fill="${fill}" fill-opacity="${op}"/>`;
+        if (st === 'short' || st === 'open') out += `<rect class="art-copper twinkle" x="${x - 4}" y="${y - 4}" width="24" height="24" rx="3"/>`;
+      });
+      return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+        <rect x="100" y="72" width="140" height="62" rx="3" fill="none" stroke="#ecebe6" stroke-opacity=".4"/>
+        <path d="M164 72 v-8 h16 v8" fill="none" stroke="#ecebe6" stroke-opacity=".4"/>
+        <path class="art-stroke" d="M118 134 V170 M144 134 V170 M170 134 V170 M196 134 V170 M222 134 V170"/>
+        <path class="art-copper ecg" style="stroke-dasharray:120;stroke-dashoffset:120;animation-duration:1.6s" stroke-width="2" d="M118 82 V40 H40"/>
+        ${out}
+        <text class="art-text" x="14" y="24">2×5 IDC · DRIVE 1 · SENSE 10</text>
+        <text class="art-text" x="14" y="190">PIN 02 → 02 OK</text>
+        <text class="art-text" x="14" y="206">PIN 05 → 06 SHORT</text>
+        <text class="art-text" x="14" y="222">PIN 09 → -- OPEN</text>
       </svg>`;
     },
   };
@@ -428,13 +452,13 @@
     const svg = $('#chip');
     if (!svg) return;
     svg.setAttribute('viewBox', '0 0 400 440');
-    const names = ['LANG', 'PROTO', 'PERIPH', 'ELEC', 'PLATF', 'HW', 'TEST', 'TOOLS', 'VCC', 'GND'];
+    const names = ['HW', 'ELEC', 'I/O', 'PLATF', 'PROG', 'RF', 'TEST', 'TOOLS', 'VCC', 'GND'];
     const top = 70, step = 66;
     let out = `<rect class="body" x="120" y="40" width="160" height="360" rx="6"/>
       <path class="notch" d="M184 40 A16 16 0 0 0 216 40"/>
       <circle cx="140" cy="62" r="5" fill="#e0874f"/>
       <text class="mark" x="200" y="220" text-anchor="middle" transform="rotate(-90 200 220)">VH-2026</text>
-      <text class="sub" x="236" y="220" text-anchor="middle" transform="rotate(-90 236 220)">EMBEDDED · PCB · C</text>
+      <text class="sub" x="236" y="220" text-anchor="middle" transform="rotate(-90 236 220)">PCB · BRING-UP · C</text>
       <text class="sub" x="166" y="220" text-anchor="middle" transform="rotate(-90 166 220)">DHARWAD · IN</text>`;
     names.forEach((n, i) => {
       const left = i < 5;
@@ -845,7 +869,7 @@
         '[    0.120] i2c scan ........... 0x57 0x76',
         '[    0.164] spi flash .......... <span class="ok">OK</span>',
         '[    0.203] gpio · pwm · timers  <span class="ok">OK</span>',
-        '[    0.251] adc sampling ....... <span class="ok">OK</span>',
+        '[    0.251] i2s mic array ...... <span class="ok">8 ch</span>',
         '[    0.298] portfolio.bin ...... <span class="ok">loaded</span>',
         '[    0.330] hello, world. I\'m Vaishnavi.',
       ];

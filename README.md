@@ -1,7 +1,7 @@
 # Vaishnavi Hiremath: Portfolio
 
-Personal portfolio of **Vaishnavi Hiremath**, an Electronics & Communication graduate working on
-embedded systems: firmware, communication protocols, PCB design and board bring-up.
+Personal portfolio of **Vaishnavi Hiremath**, a hardware engineer in defence R&D working on
+multi-layer PCB design, board bring-up, hardware debugging and embedded systems.
 
 **Live site:** https://vaishnaviuh.github.io/portfolio-website/
 
@@ -76,7 +76,7 @@ The site also works as-is on Netlify or GitHub Pages.
 |---|---|
 | Text and sections | `index.html` |
 | Colours | `:root` variables at the top of `css/styles.css` (`--copper` is the accent) |
-| Projects | Copy a `<li class="project">` block in `index.html`; set `data-art` to `sphere`, `pulse`, `hand` or `pixels` |
+| Projects | Copy a `<li class="project">` block in `index.html`; set `data-art` to `sphere`, `radar`, `board` or `pins` |
 | Skills table | The `<table class="datasheet">` rows in `index.html` |
 | Résumé | Replace `assets/Vaishnavi_Hiremath_Resume.pdf` (keep the same file name) |
 | Morph shapes | `dronePts`, `chipPts` and `vhPts` in `js/main.js`; `targetsForProgress()` sets when each appears |
